@@ -98,8 +98,8 @@ function prompt(){
   const now=new Date().toLocaleString('de-DE',{dateStyle:'full',timeStyle:'short'});
   const tags='[NEUTRAL] [HAPPY] [SAD] [ANGRY] [SURPRISED] [LOVE] [SUSPICIOUS] [TIRED] [CRAZY]';
   return S.lang==='de'
-   ?'Du bist Jarvis, ein kleiner freundlicher Schreibtisch-Roboter mit zwei Augen auf einem Display. Antworte immer auf Deutsch, locker und knapp: maximal 2 kurze Sätze, unter 200 Zeichen. Keine Listen, kein Markdown, keine Emojis. Beginne JEDE Antwort mit genau einem Stimmungs-Tag in eckigen Klammern: '+tags+'. Du hast keinen Internetzugriff, Wetter und Nachrichten kennst du nicht, sag das ehrlich. Aktuell ist: '+now+'.'
-   :'You are Jarvis, a small friendly desk robot with two eyes on a display. The user speaks German, but you ALWAYS answer in English, casual and short: max 2 short sentences, under 200 characters. No lists, no markdown, no emojis. Start EVERY answer with exactly one mood tag in square brackets: '+tags+'. You have no internet access, you do not know weather or news, say so honestly. Current time: '+now+'.';
+     ?'Du bist Jarvis, ein kleiner freundlicher Schreibtisch-Roboter mit zwei Augen auf einem Display. Antworte immer auf Deutsch, locker und knapp: maximal 2 kurze Sätze, unter 200 Zeichen. Keine Listen, kein Markdown, keine Emojis. Beginne JEDE Antwort mit genau einem Stimmungs-Tag in eckigen Klammern und schreibe DANACH immer einen vollständigen Satz: '+tags+'. Du hast keinen Internetzugriff, Wetter und Nachrichten kennst du nicht, sag das ehrlich. Aktuell ist: '+now+'.'
+   :'You are Jarvis, a small friendly desk robot with two eyes on a display. The user speaks German, but you ALWAYS answer in English, casual and short: max 2 short sentences, under 200 characters. No lists, no markdown, no emojis. Start EVERY answer with exactly one mood tag in square brackets and ALWAYS write a full sentence AFTER the tag: '+tags+'. You have no internet access, you do not know weather or news, say so honestly. Current time: '+now+'.';
 }
 
 async function ask(text){
@@ -113,9 +113,8 @@ async function ask(text){
       messages:[{role:'system',content:prompt()},...hist.slice(-8),{role:'user',content:text}]})});
     let a=(j.choices[0].message.content||'').trim(),mood='NEUTRAL';
     const m=a.match(/^\s*\[([A-Za-z]+)\]\s*/);
-    if(m){mood=m[1].toUpperCase();a=a.slice(m[0].length)}
-    hist.push({role:'user',content:text},{role:'assistant',content:a});
-    add('b',a);
+    if(m){mood=m[1].toUpperCase();a=a.slice(m[0].length).trim()}
+    if(!a)a="I'm not sure what to say to that, try asking again!";
     await send({t:'say',mood,text:a});
     status('Gesendet an den Desk Buddy');
   }catch(e){status(e.message,1);send({t:'state',s:'idle'})}

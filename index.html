@@ -109,7 +109,7 @@ async function ask(text){
   send({t:'state',s:'think'});
   try{
     const j=await groq('/chat/completions',{headers:{'Content-Type':'application/json'},body:JSON.stringify({
-      model:'llama-3.3-70b-versatile',temperature:.7,max_tokens:150,
+      model:'openai/gpt-oss-120b',temperature:.7,max_tokens:150,
       messages:[{role:'system',content:prompt()},...hist.slice(-8),{role:'user',content:text}]})});
     let a=(j.choices[0].message.content||'').trim(),mood='NEUTRAL';
     const m=a.match(/^\s*\[([A-Za-z]+)\]\s*/);
